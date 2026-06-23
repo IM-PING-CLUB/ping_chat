@@ -32,7 +32,7 @@ const (
 
 const (
 	DefaultConfig    = "./configs/logger.yaml"
-	DefaultDirectory = "lark"
+	DefaultDirectory = "ping_chat"
 )
 
 const (

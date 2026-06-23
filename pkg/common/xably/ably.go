@@ -12,7 +12,7 @@ import (
 
 var (
 	ERROR_ABLY_CONFIG_IS_NIL       = errors.New("ably config is nil")
-	ERROR_ABLY_AUTH_IS_EMPTY       = errors.New("ably key and token are empty")
+	ERROR_ABLY_KEY_IS_EMPTY        = errors.New("ably key is empty")
 	ERROR_ABLY_CHANNEL_IS_EMPTY    = errors.New("ably channel is empty")
 	ERROR_ABLY_EVENT_NAME_IS_EMPTY = errors.New("ably event name is empty")
 	ERROR_ABLY_MESSAGE_IS_EMPTY    = errors.New("ably message is empty")
@@ -160,8 +160,8 @@ func validateConfig(cfg *conf.Ably) (err error) {
 		err = ERROR_ABLY_CONFIG_IS_NIL
 		return
 	}
-	if cfg.Key == "" && cfg.Token == "" {
-		err = ERROR_ABLY_AUTH_IS_EMPTY
+	if cfg.Key == "" {
+		err = ERROR_ABLY_KEY_IS_EMPTY
 		return
 	}
 	return
@@ -180,12 +180,7 @@ func validatePublish(channel string, name string) (err error) {
 }
 
 func clientOptions(cfg *conf.Ably) (options []ably.ClientOption) {
-	if cfg.Key != "" {
-		options = append(options, ably.WithKey(cfg.Key))
-	}
-	if cfg.Token != "" {
-		options = append(options, ably.WithToken(cfg.Token))
-	}
+	options = append(options, ably.WithKey(cfg.Key))
 	if cfg.ClientID != "" {
 		options = append(options, ably.WithClientID(cfg.ClientID))
 	}

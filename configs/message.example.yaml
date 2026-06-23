@@ -2,7 +2,7 @@ name: message
 server_id: 1
 log: ./configs/logger.yaml
 server:
-  port: 7288
+  port: 8080
 jwt_secret: ""
 redis:
   address:
@@ -13,7 +13,6 @@ redis:
   single: true
 ably:
   key: ""
-  token: ""
   client_id: ""
   environment: ""
   rest_host: ""

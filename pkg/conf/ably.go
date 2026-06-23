@@ -2,7 +2,6 @@ package conf
 
 type Ably struct {
 	Key                      string `yaml:"key"`
-	Token                    string `yaml:"token"`
 	ClientID                 string `yaml:"client_id"`
 	Environment              string `yaml:"environment"`
 	RestHost                 string `yaml:"rest_host"`
