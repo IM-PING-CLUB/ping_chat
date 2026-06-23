@@ -23,6 +23,5 @@ func (s *server) RunLoop() {
 }
 
 func (s *server) Destroy() {
-	// 进程退出前先 drain dispatcher buffer，尽量避免内存队列里的消息丢失。
 	s.messageServer.Stop()
 }

@@ -1,0 +1,25 @@
+env: local # local | dev | uat | prod
+log: ./configs/logger.yaml
+jwt_secret: ""
+redis:
+  address:
+    - "127.0.0.1:6379"
+  db: 0
+  password: ""
+  prefix: ""
+  single: true
+postgres:
+  host: ""
+  read_host: ""
+  write_host: ""
+  port: "5432"
+  username: ""
+  password: ""
+  database: ""
+  ssl_mode: "disable"
+  time_zone: "Asia/Shanghai"
+  max_open_conns: 100
+  max_idle_conns: 20
+  max_lifetime: 60000
+  max_idle_time: 30000
+  log_level: 4

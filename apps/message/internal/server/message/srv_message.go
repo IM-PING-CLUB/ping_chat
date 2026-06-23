@@ -11,6 +11,7 @@ import (
 
 	"ping_chat/apps/message/internal/config"
 	"ping_chat/apps/message/internal/service"
+	"ping_chat/pkg/common/xenv"
 	"ping_chat/pkg/xhttp"
 )
 
@@ -30,13 +31,16 @@ func NewMessageServer(cfg *config.Config, messageService service.MessageService)
 }
 
 func (s *messageServer) Run() {
+	setGinMode()
 	engine := gin.New()
-	engine.Use(gin.Recovery())
+	if !xenv.IsProd() {
+		engine.Use(gin.Logger())
+		engine.Use(gin.Recovery())
+	}
 
-	// 路由层只处理 HTTP 传输细节；鉴权、落库和派发都放在 service，方便后续替换成 gRPC/RPC。
+	// message 模块暂时只保留 Ably 同步占位接口，外部入口由 msg_gateway 承担。
 	engine.GET("/health", s.Health)
-	engine.POST("/message/send", s.Send)
-	engine.POST("/message/batch_send", s.BatchSend)
+	engine.POST("/message/ably/sync", s.SyncAbly)
 
 	s.httpServer = &http.Server{
 		Addr:    fmt.Sprintf(":%d", s.cfg.Server.Port),
@@ -50,7 +54,6 @@ func (s *messageServer) Run() {
 }
 
 func (s *messageServer) Stop() {
-	// 先停止 service，确保队列里的消息在 HTTP 退出前完成 flush。
 	s.messageService.Stop()
 	if s.httpServer == nil {
 		return
@@ -62,4 +65,16 @@ func (s *messageServer) Stop() {
 
 func (s *messageServer) Health(ctx *gin.Context) {
 	xhttp.Success(ctx, gin.H{"service": "message"})
+}
+
+func (s *messageServer) SyncAbly(ctx *gin.Context) {
+	xhttp.Success(ctx, gin.H{"status": "placeholder"})
+}
+
+func setGinMode() {
+	if xenv.IsProd() {
+		gin.SetMode(gin.ReleaseMode)
+	} else {
+		gin.SetMode(gin.DebugMode)
+	}
 }

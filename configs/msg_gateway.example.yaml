@@ -1,0 +1,4 @@
+name: msg_gateway
+server_id: 1
+server:
+  port: 8081

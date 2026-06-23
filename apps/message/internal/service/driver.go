@@ -16,8 +16,8 @@ type DriverResult struct {
 type MessageDriver interface {
 	// MessageDriver 是唯一感知投递后端的位置，service 层不直接依赖 Ably 或未来的推送实现。
 	Name() string
-	Publish(ctx context.Context, msg *Message) (*DriverResult, error)
-	PublishBatch(ctx context.Context, channel string, messages []*Message) (*DriverResult, error)
+	Publish(ctx context.Context, input *AblySyncInput) (*DriverResult, error)
+	PublishBatch(ctx context.Context, channel string, messages []*ably.Message) (*DriverResult, error)
 	Close()
 }
 
@@ -35,28 +35,19 @@ func NewAblyDriver(cfg *conf.Ably) (MessageDriver, error) {
 }
 
 func (d *ablyDriver) Name() string {
-	return DefaultDriverName
+	return "ably"
 }
 
-func (d *ablyDriver) Publish(ctx context.Context, msg *Message) (*DriverResult, error) {
-	err := d.client.PublishWithContext(ctx, msg.Channel, msg.EventName, msg.Payload)
+func (d *ablyDriver) Publish(ctx context.Context, input *AblySyncInput) (*DriverResult, error) {
+	err := d.client.PublishWithContext(ctx, input.Channel, input.Name, input.Data)
 	if err != nil {
 		return nil, err
 	}
 	return &DriverResult{}, nil
 }
 
-func (d *ablyDriver) PublishBatch(ctx context.Context, channel string, messages []*Message) (*DriverResult, error) {
-	if len(messages) == 1 {
-		return d.Publish(ctx, messages[0])
-	}
-
-	// Ably 的批量接口要求同一批消息属于同一 channel；dispatcher 按 channel 分桶来保证这一点。
-	batch := make([]*ably.Message, 0, len(messages))
-	for _, msg := range messages {
-		batch = append(batch, xably.Message(msg.EventName, msg.Payload))
-	}
-	err := d.client.PublishMultipleWithContext(ctx, channel, batch)
+func (d *ablyDriver) PublishBatch(ctx context.Context, channel string, messages []*ably.Message) (*DriverResult, error) {
+	err := d.client.PublishMultipleWithContext(ctx, channel, messages)
 	if err != nil {
 		return nil, err
 	}
