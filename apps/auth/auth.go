@@ -17,6 +17,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"ping_chat/domain/cache"
+	"ping_chat/pkg/constant"
 	"ping_chat/pkg/xhttp"
 )
 
@@ -72,7 +73,7 @@ func (v *Verifier) Middleware() gin.HandlerFunc {
 	return func(ctx *gin.Context) {
 		payload, err := v.VerifyToken(ctx.Request.Context(), TokenFromHeader(ctx.Request))
 		if err != nil {
-			xhttp.Error(ctx, http.StatusUnauthorized, err.Error())
+			xhttp.Error(ctx, http.StatusUnauthorized, constant.MSG_PERMISSION_DENIED, err.Error())
 			ctx.Abort()
 			return
 		}

@@ -6,6 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	auth "ping_chat/apps/auth"
+	"ping_chat/pkg/constant"
 	"ping_chat/pkg/xhttp"
 )
 
@@ -38,7 +39,7 @@ type SendReq struct {
 func (s *server) Ack(ctx *gin.Context) {
 	var req AckReq
 	if err := ctx.ShouldBindJSON(&req); err != nil {
-		xhttp.Error(ctx, codeBadRequest, err.Error())
+		xhttp.Error(ctx, codeBadRequest, constant.MSG_PLEASE_RETRY_LATER, err.Error())
 		return
 	}
 	payload, _ := auth.PayloadFromContext(ctx)
@@ -54,7 +55,7 @@ func (s *server) Ack(ctx *gin.Context) {
 func (s *server) Send(ctx *gin.Context) {
 	var req SendReq
 	if err := ctx.ShouldBindJSON(&req); err != nil {
-		xhttp.Error(ctx, codeBadRequest, err.Error())
+		xhttp.Error(ctx, codeBadRequest, constant.MSG_PLEASE_RETRY_LATER, err.Error())
 		return
 	}
 	payload, _ := auth.PayloadFromContext(ctx)
