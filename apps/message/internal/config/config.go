@@ -18,6 +18,7 @@ type Config struct {
 	JWTSecret  string           `yaml:"jwt_secret"`
 	Redis      conf.Redis       `yaml:"redis"`
 	Ably       conf.Ably        `yaml:"ably"`
+	Postgres   conf.Postgres    `yaml:"postgres"`
 	Dispatcher DispatcherConfig `yaml:"dispatcher"`
 }
 

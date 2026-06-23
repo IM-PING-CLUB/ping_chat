@@ -9,7 +9,6 @@ import (
 
 func init() {
 	conf := config.GetConfig()
-	// message 服务复用 auth 的 Redis session token 来源；这里初始化后，handler 只关心业务流程。
 	xredis.NewRedisClient(&conf.Redis)
 }
 

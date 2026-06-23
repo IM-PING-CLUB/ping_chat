@@ -1,0 +1,44 @@
+name: message
+server_id: 1
+log: ./configs/logger.yaml
+server:
+  port: 7288
+jwt_secret: ""
+redis:
+  address:
+    - "127.0.0.1:6379"
+  db: 0
+  password: ""
+  prefix: ""
+  single: true
+ably:
+  key: ""
+  token: ""
+  client_id: ""
+  environment: ""
+  rest_host: ""
+  realtime_host: ""
+  echo_messages: false
+  idempotent_rest_publishing: true
+  http_request_timeout: 10000
+  http_open_timeout: 4000
+  http_max_retry_count: 3
+postgres:
+  host: ""
+  read_host: ""
+  write_host: ""
+  port: "5432"
+  username: ""
+  password: ""
+  database: ""
+  ssl_mode: "disable"
+  time_zone: "Asia/Shanghai"
+  max_open_conns: 100
+  max_idle_conns: 20
+  max_lifetime: 60000
+  max_idle_time: 30000
+  log_level: 4
+dispatcher:
+  flush_interval_ms: 300
+  max_batch_size: 100
+  queue_size: 4096
