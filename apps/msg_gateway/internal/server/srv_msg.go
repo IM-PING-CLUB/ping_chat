@@ -59,6 +59,18 @@ func (s *server) Send(ctx *gin.Context) {
 		return
 	}
 	payload, _ := auth.PayloadFromContext(ctx)
+
+	// TODO 按照不同的会话类型对消息进行鉴权处理
+	switch req.SessionType {
+	case constant.SessionTypeDirect:
+		break
+	case constant.SessionTypeGroup:
+		break
+	default:
+		xhttp.Error(ctx, codeBadRequest, constant.MSG_PLEASE_RETRY_LATER, "invalid session type")
+		return
+	}
+
 	xhttp.Success(ctx, gin.H{
 		"status":          "accepted",
 		"user_id":         payload.UserID,
